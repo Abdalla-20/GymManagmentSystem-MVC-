@@ -4,9 +4,13 @@ namespace GymManagmentSystem.DAL.Repositories.Interfaces
 {
     public interface ISessionRepository : IRepository<Session>
     {
-        Task<IEnumerable<Session>> GetAllSessionsWithTrainerAndCategoryAsync();
+       public Task<IEnumerable<Session>> GetAllSessionsWithTrainerAndCategoryAsync();
 
-        Task<int> GetCountOfBookedSlotsAsync(int sessionId);
+       public Task<int> GetCountOfBookedSlotsAsync(int sessionId );
+
+      public Task<Session?> GetSessionWithTrainerAndCategory(int id);
+
+       public Task<bool> IsTrainerBusyAsync(int trainerId, DateTime start, DateTime end, int excludeSessionId);
 
     }
 }

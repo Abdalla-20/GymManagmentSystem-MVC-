@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using GymManagmentSystem.BLL.Services.Booking.ViewModels;
 using GymManagmentSystem.BLL.Services.Members.ViewModels;
+using GymManagmentSystem.BLL.Services.MemberShip.ViewModels;
 using GymManagmentSystem.BLL.Services.Plans.ViewModels;
 using GymManagmentSystem.BLL.Services.Sessions.ViewModels;
 using GymManagmentSystem.BLL.Services.Trainers.ViewModels;
@@ -15,6 +17,8 @@ public class MappingProfile : Profile
         SessionProfile();
         TrainerProfile();
         PlanProfile();
+        MemberShipProfile();
+        BookingProfile();
     }
 
     private void MemberProfile()
@@ -93,9 +97,21 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.CategoryName))
             .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
 
+        CreateMap<Session, SessionDetailesViewModel>()
+            .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.CategoryName))
+            .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name))
+            .ForMember(dest => dest.AvailableSlots, opt => opt.Ignore());
+
+        CreateMap<Session, SessionToUpdateViewModel>();
+
+        CreateMap<SessionToUpdateViewModel, Session>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.Capacity, opt => opt.Ignore());
+
+        CreateMap<CreateSessionViewModel, Session>();
+
         CreateMap<Trainer, TrainerSelectedViewModel>();
         CreateMap<Category, CategorySelectedViewModel>();
-        CreateMap<CreateSessionViewModel, Session>();
     }
     private void PlanProfile()
     {
@@ -113,6 +129,33 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.DurationDays, opt => opt.MapFrom(src => src.Duration))
             .ForMember(dest => dest.Name, opt => opt.Ignore())
             .ForMember(dest => dest.Id, opt => opt.Ignore());
+
+
+    }
+    private void MemberShipProfile()
+    {
+        CreateMap<CreateMemberShipViewModel, MemberShip>()
+               .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(_ => DateTime.Now))
+               .ForMember(dest => dest.EndDate, opt => opt.Ignore());
+
+        CreateMap<MemberShip, MemberShipForMemberViewModel>()
+            .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+            .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.CreatedAt));
+
+        CreateMap<MemberShip, MembershipViewModel>()
+            .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+            .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.CreatedAt));
+
+        CreateMap<Member, MemberSelectListViewModel>();
+        CreateMap<Plan, PlanSelectListViewModel>();
+    }
+    private void BookingProfile()
+    {
+        CreateMap<CreateBookingViewModel, MemberSession>()
+            .ForMember(dest => dest.IsAttended, opt => opt.MapFrom(src => false))
+            .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTime.Now));
 
 
     }

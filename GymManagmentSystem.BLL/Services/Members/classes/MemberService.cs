@@ -72,7 +72,7 @@ public class MemberService : IMemberService
         var model = mapper.Map<MemberDetailsViewModel>(member);
 
 
-        var memberShips = await _unitOfWork.GetRepository<MemberShip>().GetAllAsync();
+        var memberShips = await _unitOfWork.GetRepository<GymManagmentSystem.DAL.Models.MemberShip>().GetAllAsync();
         var memberShip = memberShips.Where(x => x.MemberId == member.Id).ToList();
 
         if (memberShips.Any())

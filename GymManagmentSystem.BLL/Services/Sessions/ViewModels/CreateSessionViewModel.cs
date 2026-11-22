@@ -5,7 +5,7 @@ namespace GymManagmentSystem.BLL.Services.Sessions.ViewModels
     public class CreateSessionViewModel
     {
         [Required(ErrorMessage = "Description is required")]
-        [StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters")]
+        [StringLength(500, MinimumLength = 1, ErrorMessage = "Description must be between 1 and 500 characters")]
         public string Description { get; set; } = default!;
 
         [Required(ErrorMessage = "Capacity is required")]

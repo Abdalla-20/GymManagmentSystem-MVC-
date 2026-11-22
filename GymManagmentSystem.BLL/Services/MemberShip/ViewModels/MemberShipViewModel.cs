@@ -1,6 +1,6 @@
 ﻿namespace GymManagmentSystem.BLL.Services.MemberShip.ViewModels
 {
-    public class MemberShipViewModel
+    public class MembershipViewModel
     {
         //public int Id { get; set; }
         public int MemberId { get; set; }

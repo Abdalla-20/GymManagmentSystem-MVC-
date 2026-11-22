@@ -1,6 +1,11 @@
 using GymManagmentSystem.BLL;
+using GymManagmentSystem.BLL.Services.Booking.Classes;
+using GymManagmentSystem.BLL.Services.Booking.InterFaces;
 using GymManagmentSystem.BLL.Services.Members.classes;
 using GymManagmentSystem.BLL.Services.Members.Interfaces;
+using GymManagmentSystem.BLL.Services.MemberShip;
+using GymManagmentSystem.BLL.Services.MemberShip.Classes;
+using GymManagmentSystem.BLL.Services.MemberShip.Interfaces;
 using GymManagmentSystem.BLL.Services.Plans.Class;
 using GymManagmentSystem.BLL.Services.Plans.InterFaces;
 using GymManagmentSystem.BLL.Services.Sessions.Classes;
@@ -28,11 +33,17 @@ builder.Services.AddScoped<IMemberService,MemberService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<ITrainerServices, TrainerServices>();
 builder.Services.AddScoped<IPlansServices, PlansServices>();
+builder.Services.AddScoped<IMemberShipServices, MemberShipServices>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+
+builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddAutoMapper(x=>x.AddProfile(new MappingProfile()));
 
 
