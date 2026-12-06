@@ -156,7 +156,8 @@ public class MappingProfile : Profile
         CreateMap<CreateBookingViewModel, MemberSession>()
             .ForMember(dest => dest.IsAttended, opt => opt.MapFrom(src => false))
             .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTime.Now));
-
+        CreateMap<MemberSession, MemberForSessionViewModel>();
+            
 
     }
 
